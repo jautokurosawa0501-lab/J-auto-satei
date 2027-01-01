@@ -61,3 +61,13 @@ var SUPABASE_ANON_KEY = "ここにanonまたはpublishableキー";
 査定1件あたり数KB程度なので、無料枠(データベース500MB)で数万件以上入ります。
 無料プランは、1週間まったく使われないとプロジェクトが一時停止されることがあります。
 その場合はSupabaseの画面から「Restore」で再開できます(データは消えません)。
+
+## 一時停止を防ぐ自動アクセス
+
+`.github/workflows/supabase-keepalive.yml` が、毎日9時すぎにデータベースへ短い問い合わせを送ります。
+
+準備(最初の1回だけ): Supabaseの「SQL Editor」に `supabase-keepalive.sql` の中身を貼り付けて「Run」
+
+- 動作確認: GitHubの「Actions」→「Supabase自動アクセス」→「Run workflow」。緑のチェックが付けばOK
+- GitHubは、リポジトリが60日間更新されないと自動実行を止めます。お知らせのメールが来たら、
+  「Actions」の同じ画面で「Enable workflow」を押すと再開します
